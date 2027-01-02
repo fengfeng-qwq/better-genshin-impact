@@ -1,0 +1,40 @@
+name: Verify Redeem Code Fix
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build_and_test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 配置 .NET SDK 10.x（避免 runner 预装 11 触发 NETSDK1236）
+        shell: pwsh
+        run: |
+          @'
+          {
+            "sdk": {
+              "version": "10.0.100",
+              "rollForward": "latestFeature"
+            }
+          }
+          '@ | Set-Content -LiteralPath global.json -Encoding utf8
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.x
+      - uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: ${{ runner.os }}-nuget-${{ hashFiles('**/BetterGenshinImpact.csproj') }}
+          restore-keys: |
+            ${{ runner.os }}-nuget-
+      - name: Build solution (Debug)
+        shell: pwsh
+        run: |
+          dotnet build BetterGenshinImpact.sln -c Debug
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run RedeemCode unit tests
+        shell: pwsh
+        run: |
+          dotnet test Test/BetterGenshinImpact.UnitTest/BetterGenshinImpact.UnitTest.csproj -c Debug --no-build --filter "FullyQualifiedName~RedeemCodeTests" --logger "console;verbosity=normal"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
