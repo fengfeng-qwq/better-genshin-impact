@@ -262,6 +262,13 @@ public partial class HomePageViewModel
     }
 
     [RelayCommand]
+    private void GoToTriggerIntervalDocUrl()
+    {
+        // 触发器间隔的调整方式见文档
+        Process.Start(new ProcessStartInfo("https://www.bettergi.com/feats/timer/") { UseShellExecute = true });
+    }
+
+    [RelayCommand]
     private void OnTest()
     {
         // var result = OcrFactory.Paddle.OcrResult(new Mat(@"E:\HuiTask\更好的原神\自动秘境\自动战斗\队伍识别\x2.png", ImreadModes.Grayscale));
