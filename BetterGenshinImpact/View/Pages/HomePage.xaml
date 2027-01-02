@@ -245,8 +245,11 @@
                     <ui:TextBlock Grid.Row="1"
                                   Grid.Column="0"
                                   Foreground="{ui:ThemeResource TextFillColorTertiaryBrush}"
-                                  Text="{i18n:T 默认50ms，普通用户不建议调整这个值，具体调整方式见文档}"
-                                  TextWrapping="Wrap" />
+                                  TextWrapping="Wrap">
+                        <Run Text="{i18n:T 默认50ms，普通用户不建议调整这个值，具体调整方式见}" /><Hyperlink Command="{Binding GoToTriggerIntervalDocUrlCommand}" Foreground="{ui:ThemeResource TextFillColorSecondaryBrush}">
+                            <Run Text="{i18n:T 文档}" />
+                        </Hyperlink>
+                    </ui:TextBlock>
                     <ui:TextBox Grid.Row="0"
                                 Grid.RowSpan="2"
                                 Grid.Column="1"

@@ -579,6 +579,15 @@ public partial class HomePageViewModel : ViewModel, IDisposable
         Process.Start(new ProcessStartInfo("https://www.bettergi.com/doc.html") { UseShellExecute = true });
     }
 
+    /// <summary>
+    /// 打开触发器间隔调整文档
+    /// </summary>
+    [RelayCommand]
+    private void GoToTriggerIntervalDocUrl()
+    {
+        Process.Start(new ProcessStartInfo("https://www.bettergi.com/feats/timer/") { UseShellExecute = true });
+    }
+
     [RelayCommand]
     private void OnTest()
     {
