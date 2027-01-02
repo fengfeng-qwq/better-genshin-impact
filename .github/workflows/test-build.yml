@@ -14,6 +14,17 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - name: 配置发布用 .NET SDK（10.x，避免 runner 预装 11 触发 NETSDK1236）
+        shell: pwsh
+        run: |
+          @'
+          {
+            "sdk": {
+              "version": "10.0.100",
+              "rollForward": "latestFeature"
+            }
+          }
+          '@ | Set-Content -LiteralPath global.json -Encoding utf8
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.x
